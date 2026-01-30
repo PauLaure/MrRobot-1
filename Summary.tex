@@ -1,0 +1,264 @@
+\documentclass{article}
+\usepackage[top=2cm, bottom=2cm]{geometry}
+\usepackage[pages=some]{background}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage{enumitem}
+
+\setstretch{1.25}
+\captionsetup{font=small,labelfont=bf}
+
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength\headheight{80.0pt}
+\addtolength{\textheight}{-150.0pt}
+\cfoot{\includegraphics[scale=0.8]{img/logo_dinf.jpg}}
+
+\backgroundsetup{
+scale=1,
+color=black,
+opacity=0.4,
+angle=0,
+contents={%
+  \includegraphics[]{img/logo.png}
+  }%
+}
+
+\begin{document}
+\BgThispage
+
+\begin{center}
+    {\bfseries\Large UNIVERSITÀ DEGLI STUDI DI SALERNO}\\[1.5em]
+    {\bfseries\Large Penetration Testing: Executive Summary}\\
+    {\large VulnHub - Mr. Robot: 1}\\[1em]
+    {\large Gianpaolo Laurenzano \vrule \ Corso di PTEH \vrule \ A.A. 2024/2025}
+\end{center}
+
+\newpage
+\fancyhf{}
+\renewcommand{\contentsname}{Sommario}
+\tableofcontents
+\newpage
+
+\section{Introduzione}
+Il presente documento riassume l'attività di \textbf{Penetration Testing} condotta sulla macchina vulnerabile \textit{Mr-Robot: 1}, reperita dal portale \textbf{VulnHub}.  
+L'obiettivo di questo progetto è stato quello di riprodurre un ambiente realistico per la valutazione della sicurezza informatica, seguendo una metodologia etica e replicabile, tipica di un penetration tester professionista.  
+Il progetto è stato svolto interamente in laboratorio virtualizzato, utilizzando strumenti open-source e procedure di analisi standardizzate, al fine di identificare vulnerabilità, sfruttarle in modo controllato e proporre contromisure efficaci.  
+
+\section{Obiettivi e Scope}
+Lo scopo principale del test è stato valutare la postura difensiva della macchina target, rilevando e sfruttando eventuali vulnerabilità presenti.  
+L'attività è stata condotta in modalità \textbf{black-box}, senza alcuna informazione preliminare sul target.  
+
+\begin{itemize}
+    \item \textbf{Tipo di test:} Black-box.  
+    \item \textbf{Scope:} Limitato esclusivamente alla macchina virtuale \textit{Mr-Robot: 1}.  
+    \item \textbf{Deliverable:} Report tecnico e raccomandazioni di mitigazione.  
+\end{itemize}
+L'analisi ha seguito le principali fasi di un Framework Generale per il Penetration Testing:
+\begin{enumerate}
+    \item Information Gathering e Discovery;
+    \item Enumerating Target e Port Scanning;
+    \item Vulnerability Mapping;
+    \item Exploitation e Post-Exploitation;
+    \item Privilege Escalation e Mantenimento Accesso.
+\end{enumerate}
+
+\newpage
+\section{Ambiente di Laboratorio}
+
+L'attività è stata condotta tramite \textbf{VirtualBox 6.1}, predisponendo due macchine virtuali:
+\begin{itemize}
+    \item \textbf{Kali Linux} - macchina attaccante, configurata come piattaforma di test e analisi;
+    \item \textbf{Mr-Robot: 1} - macchina target vulnerabile.
+\end{itemize}
+Entrambe le VM sono connesse a una rete virtuale locale \texttt{NAT}, con IP statico per Kali e dinamico per la macchina target.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.2]{img/Topologia.png}
+    \caption{Topologia di rete del laboratorio}
+\end{figure}
+
+\section{Metodologia di Test}
+L'approccio utilizzato ha seguito le linee guida standard (PTES, OWASP Testing Guide), applicando strumenti e tecniche di ricognizione, enumerazione, sfruttamento e verifica delle vulnerabilità in modo graduale.
+Ogni fase è stata documentata con evidenze grafiche, output e spiegazioni, garantendo la completa \textbf{replicabilità del processo}.
+
+\newpage
+\section{Information Gathering e Discovery}
+La prima fase ha previsto la raccolta di informazioni sul target.  
+Attraverso strumenti come \texttt{netdiscover}, \texttt{ping} e \texttt{nmap}, è stato identificato l'host con indirizzo IP \texttt{10.0.2.5} e sistema operativo \texttt{Kali Linux}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{img/netdiscover.png}
+    \caption{Output di \texttt{netdiscover} sulla rete 10.0.2.0/24}
+\end{figure}
+L'host è risultato raggiungibile e operativo. Successivamente è stata eseguita una scansione di rete per determinare le porte e i servizi attivi.
+
+\section{Enumerating Target e Port Scanning}
+La scansione ha individuato tre porte principali:
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Porta} & \textbf{Servizio}\\
+\hline
+22 & SSH (chiusa)\\
+80 & HTTP\\
+443 & HTTPS\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.55]{img/nmap_porte.png}
+    \caption{Risultati del port scanning}
+\end{figure}
+L'analisi tramite \texttt{WhatWeb} e \texttt{dirb} ha rivelato la presenza di un'installazione \textbf{WordPress} e diverse directory sensibili, tra cui
+\begin{itemize}
+    \item \texttt{/wp-login}, 
+    \item texttt{/robots.txt}, 
+    \item texttt{/admin}
+\end{itemize}
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.65]{img/whatweb.png}
+    \caption{Output di \texttt{whatweb}}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.6]{img/dirb1.png}
+    \caption{Enumerazione directory tramite \texttt{dirb}}
+\end{figure}
+
+\newpage
+\section{Vulnerability Mapping}
+La fase di vulnerability scanning, condotta con \texttt{Nessus}, \texttt{OWASP ZAP} e \texttt{wpscan}, ha evidenziato:
+\begin{itemize}
+    \item Versione obsoleta di PHP (5.5.29);
+    \item Vulnerabilità nei plugin WordPress;
+    \item Assenza dei flag di sicurezza per cookie;
+    \item Directory web esposte e configurazioni errate.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.55]{img/nessus_vuln.png}
+    \caption{Riepilogo vulnerabilità rilevate da Nessus}
+\end{figure}
+\newpage
+\section{Exploitation}
+Le vulnerabilità riscontrate sono state sfruttate per ottenere un primo accesso al sistema.  
+Utilizzando il dizionario \texttt{fsocity.dic} (presente sul target) e lo strumento \texttt{hydra}, sono state recuperate le credenziali: \textbf{Utente:} elliot \quad \textbf{Password:} ER28-0652
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.65]{img/hydra_pass.png}
+    \caption{Ottenimento credenziali tramite brute-force}
+\end{figure}
+
+L'accesso al CMS ha consentito l'upload di una \textbf{reverse shell PHP} all'interno del template WordPress, garantendo l'inserimento di una shell remota sul sistema.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.4]{img/404template_shell.png}
+    \caption{Caricamento shell PHP nel tema WordPress}
+\end{figure}
+\newpage
+\section{Post-Exploitation e Privilege Escalation}
+Una volta ottenuta la shell, sono state eseguite attività di analisi per identificare ulteriori account e permessi.  
+È stata individuata una password hashata dell'utente \textit{robot}, successivamente decifrata tramite \texttt{CrackStation}.  
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.45]{img/crackstation.png}
+    \caption{Decifratura password tramite \texttt{crackstation}}
+\end{figure}
+
+Infine, sfruttando il comando \texttt{nmap --interactive}, è stato possibile ottenere accesso \textbf{root} al sistema.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.75]{img/nmap-interactive.png}
+    \caption{Accesso root tramite \texttt{nmap --interactive}}
+\end{figure}
+
+\newpage
+\section{Maintaining Access}
+
+Dopo aver ottenuto i privilegi di root sulla macchina target, è stata implementata una backdoor persistente per garantire l'accesso continuativo. 
+Uno script bash è stato creato per aprire una reverse shell verso la macchina dell'attaccante (\autoref{fig:revshell_script}) e configurato per l'esecuzione automatica all'avvio tramite \textit{crontab} (\autoref{fig:crontab_script}) o la modifica di \texttt{/etc/rc.local} (\autoref{fig:rc_local_modification}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{img/revshell_script.png}
+    \caption{Script di reverse shell persistente}
+    \label{fig:revshell_script}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{img/crontab_script.png}
+    \caption{Persistenza con crontab}
+    \label{fig:crontab_script}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=0.7]{img/rc_local_modification.png}
+    \caption{Persistenza con /etc/rc.local}
+    \label{fig:rc_local_modification}
+\end{figure}
+
+Queste misure garantiscono il mantenimento dell'accesso anche in caso di reboot o pulizia manuale delle sessioni attive.
+\newpage
+\section{Conclusioni e Raccomandazioni}
+Il test ha portato alla completa compromissione della macchina target, evidenziando la presenza di vulnerabilità critiche legate a:
+\begin{itemize}
+    \item Versioni software obsolete;
+    \item Errata configurazione di WordPress;
+    \item Mancanza di controlli di accesso e sicurezza.
+\end{itemize}
+
+\subsection*{Raccomandazioni tecniche}
+\begin{enumerate}
+    \item Aggiornare CMS e moduli PHP alle versioni più recenti;
+    \item Disattivare accessi amministrativi non necessari;
+    \item Abilitare certificati SSL validi e cookie sicuri;
+    \item Eseguire audit di sicurezza periodici.
+\end{enumerate}
+
+\section*{Conclusione finale}
+Il lavoro ha dimostrato l'importanza di un approccio proattivo alla sicurezza, evidenziando come una catena di vulnerabilità apparentemente minori possa portare al completo compromesso di un sistema.  
+La metodologia adottata garantisce la riproducibilità del test e fornisce un modello operativo per futuri penetration test in ambienti controllati.
+
+\newpage
+\section*{Riferimenti e Fonti}
+\textbf{Documentazione ufficiale e strumenti utilizzati:}
+\begin{itemize}
+    \item Kali Linux - \url{https://www.kali.org/docs/}
+    \item Nmap - \url{https://nmap.org/book/man.html}
+    \item Hydra Documentation - \url{https://github.com/vanhauser-thc/thc-hydra}
+    \item Dirb - \url{https://www.kali.org/tools/dirb/}
+    \item OWASP ZAP - \url{https://owasp.org/www-project-zap/}
+    \item Nessus - \url{https://docs.tenable.com/nessus/}
+    \item WPScan - \url{https://wpscan.com/}
+    \item JoomScan OWASP - \url{https://owasp.org/www-project-joomscan/}
+    \item Nikto2 - \url{https://www.kali.org/tools/nikto/}
+    \item Gobuster - \url{https://www.kali.org/tools/gobuster/}
+\end{itemize}
+\textbf{Materiale di riferimento e ambienti di test:}
+\begin{itemize}
+    \item VulnHub: 'Mr. Robot: 1' - \url{https://www.vulnhub.com/entry/mr-robot-1,151/}
+    \item CrackStation Hash Cracker - \url{https://crackstation.net/}
+%    \item Metasploit Framework - \url{https://docs.metasploit.com/}
+\end{itemize}
+
+\end{document}

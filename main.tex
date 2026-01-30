@@ -1,0 +1,48 @@
+\documentclass{article}
+% \tracinglostchars=2
+% \usepackage[T1]{fontenc}
+\usepackage[top=2cm, bottom=2cm]{geometry}
+\usepackage[pages=some]{background}
+\usepackage[hidelinks]{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage{float}
+\usepackage{listings}
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength\headheight{80.0pt}
+\addtolength{\textheight}{-150.0pt}
+\cfoot{\includegraphics[]{img/logo_dinf.jpg}}
+
+\backgroundsetup{
+scale=1,
+color=black,
+opacity=0.4,
+angle=0,
+contents={%
+  \includegraphics[]{img/logo.png}
+  }%
+}
+\begin{document}
+    \BgThispage
+ 
+\begin{center}
+    {\bfseries\Large UNIVERSITÀ DEGLI STUDI DI SALERNO}
+    \\
+	\vspace{3em}
+	{\bfseries\Large Penetration Testing Report}
+    \\Vulnhub: Mr. Robot - 1
+    \\Gianpaolo Laurenzano \vrule\vspace{0.1pt}  Corso di PTEH \vrule\vspace{0.1pt} A.A. 2024/2025
+\end{center}
+\clearpage
+\fancyhf{}
+\newpage
+\renewcommand{\contentsname}{Sommario}
+\tableofcontents
+\newpage
+
+\input{Strumenti_Metodologie}
+
+\end{document}

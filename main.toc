@@ -1,0 +1,26 @@
+\contentsline {section}{\numberline {1}Introduzione}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Obiettivo del progetto}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Mr-Robot: 1 -- Asset da analizzare}{4}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Kali Linux -- Macchina attaccante}{4}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Ambiente operativo}{4}{subsection.1.4}%
+\contentsline {paragraph}{Configurazione IP:}{5}{section*.2}%
+\contentsline {paragraph}{Comandi e strumenti impiegati per la rilevazione della rete}{5}{section*.3}%
+\contentsline {subsection}{\numberline {1.5}Information Gathering e Target Discovery}{5}{subsection.1.5}%
+\contentsline {paragraph}{Scansione ARP con \texttt {netdiscover}}{6}{section*.4}%
+\contentsline {paragraph}{Ping e verifica raggiungibilità}{6}{section*.5}%
+\contentsline {paragraph}{Scansione host attivi con \texttt {nmap}}{7}{section*.6}%
+\contentsline {paragraph}{Rilevamento del sistema operativo}{8}{section*.7}%
+\contentsline {section}{\numberline {2}Enumerating Target e Port Scanning}{9}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Port Scanning}{9}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Analisi dei servizi attivi}{10}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}HTTP/HTTPS}{12}{subsubsection.2.2.1}%
+\contentsline {section}{\numberline {3}Vulnerability Mapping}{17}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Nessus}{17}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}wpscan}{20}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Joomscan}{21}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}ZAP}{21}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Target Exploitation}{22}{section.4}%
+\contentsline {section}{\numberline {5}Post Exploitation}{29}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Privilage escalation}{29}{subsection.5.1}%
+\contentsline {section}{\numberline {6}Mantaining access}{34}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Installazione di una backdoor persistente}{34}{subsection.6.1}%
